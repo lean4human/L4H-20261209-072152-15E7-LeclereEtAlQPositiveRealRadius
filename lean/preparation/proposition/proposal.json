@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x>0$ be real and let $[x]_q=\\sum_{k\\ge0}c_k(x)q^k$ be its Morier-Genoud–Ovsienko $q$-deformation. Let $R(x)$ be the complex radius of convergence of this series about $q=0$. Prove that $R(x)\\ge (3-\\sqrt{5})/2$ for every $x>0$.",
+      "id": "positive-real-radius",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 0 < x → ∃ a : ℕ → ℤ, QRealRadius.IsDeformation x a ∧\n    ∀ z : ℂ, ‖z‖ < (3 - Real.sqrt 5) / 2 →\n      Summable (fun n : ℕ => ‖(a n : ℂ) * z ^ n‖)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the regular continued fraction as $x=[a_0;a_1,a_2,\\ldots]$, with $a_0\\ge0$ and $a_i\\ge1$ for $i\\ge1$.",
+      "id": "regular-continued-fraction",
+      "lean_fragment": "noncomputable def QRealRadius.digits (x : ℝ) (n : ℕ) : List ℕ :=\n  (List.range n).filterMap fun j =>\n    (GenContFract.IntFractPair.stream x j).map fun digit => digit.b.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $m$, put $[m]_q=\\sum_{j=0}^{m-1}q^j$, with $[0]_q=0$. The deformation is given by the alternating continued fraction\n\n$$[x]_q=[a_0]_q+\\cfrac{q^{a_0}}{[a_1]_{q^{-1}}+\\cfrac{q^{-a_1}}{[a_2]_q+\\cfrac{q^{a_2}}{[a_3]_{q^{-1}}+\\cdots}}}.$$",
+      "id": "alternating-q-continued-fraction",
+      "lean_fragment": "noncomputable def QRealRadius.qInteger (q : LaurentSeries ℚ) (a : ℕ) : LaurentSeries ℚ :=\n  ∑ j ∈ Finset.range a, q ^ j\n\n/-- Evaluate a finite regular continued fraction by Han–Pedon equation (2.3).\n    Inverting the parameter at each step alternates q and its reciprocal. -/\nnoncomputable def QRealRadius.eval (q : LaurentSeries ℚ) : List ℕ → LaurentSeries ℚ\n  | [] => 0\n  | a :: tail =>\n      qInteger q a + (if tail.isEmpty then 0 else q ^ a / eval q⁻¹ tail)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a rational $x$, evaluate the finite fraction. For an irrational $x$, take the limit of the finite truncations in the formal Laurent series sense, so each coefficient eventually stabilizes. The result for $x>0$ is an integral power series.",
+      "id": "stabilized-integral-series",
+      "lean_fragment": "def QRealRadius.IsDeformation (x : ℝ) (a : ℕ → ℤ) : Prop :=\n  ∀ k : ℤ, ∀ᶠ n in atTop,\n    (eval (HahnSeries.single (1 : ℤ) (1 : ℚ)) (digits x n)).coeff k =\n      if k < 0 then 0 else (a k.toNat : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposed bound is equivalent to absolute convergence at every $q\\in\\mathbb{C}$ with $|q|<(3-\\sqrt{5})/2$.",
+      "id": "complex-open-disk",
+      "lean_fragment": "    ∀ z : ℂ, ‖z‖ < (3 - Real.sqrt 5) / 2 →\n      Summable (fun n : ℕ => ‖(a n : ℂ) * z ^ n‖)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6212dcf46e4ff42c62af6f605849abe4fe8b527c",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish absolute convergence on the stated disk for every positive real input. A disproof could exhibit a positive real whose q-deformation has strictly smaller radius.",
+      "credit": "The q-deformation is due to Morier-Genoud and Ovsienko. Han–Pedon §2.1 attributes the lower-bound conjecture to Leclere, Morier-Genoud, Ovsienko and Veselov, and credits Ren and his corrigendum for the metallic cases.",
+      "motivation": "A common disk of convergence would control the q-deformations of all positive real numbers. The golden-ratio deformation attains the proposed lower bound, so a larger common disk is impossible.",
+      "statement": "Let $x>0$ be real and let $[x]_q=\\sum_{k\\ge0}c_k(x)q^k$ be its Morier-Genoud–Ovsienko $q$-deformation. Let $R(x)$ be the complex radius of convergence of this series about $q=0$. Prove that $R(x)\\ge (3-\\sqrt{5})/2$ for every $x>0$.",
+      "title": "Leclere–Morier-Genoud–Ovsienko–Veselov conjecture on the convergence radius of q-deformed positive real numbers"
+    },
+    "zh": {
+      "contribution": "完整证明须覆盖每个正实数的稳定整系数级数在指定开圆盘内的绝对收敛。否证可由收敛半径严格小于下界的正实数给出。",
+      "credit": "q 变形由 Morier-Genoud 和 Ovsienko 提出。Han–Pedon 将半径下界猜想归于 Leclere、Morier-Genoud、Ovsienko 和 Veselov，并引述 Ren 及其勘误对金属数族的结果。",
+      "motivation": "猜想若成立，所有正实数的 q 变形便在同一个圆盘内绝对收敛。黄金比的收敛半径恰等于猜想下界，因此共同半径无法进一步增大。",
+      "statement": "设 $x>0$ 为实数，$[x]_q=\\sum_{k\\ge0}c_k(x)q^k$ 为其 Morier-Genoud–Ovsienko $q$ 变形。记该级数在 $q=0$ 处的复收敛半径为 $R(x)$。证明每个 $x>0$ 都满足 $R(x)\\ge (3-\\sqrt{5})/2$。",
+      "title": "Leclere–Morier-Genoud–Ovsienko–Veselov 正实数 q 变形的收敛半径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-072152-15E7-LeclereEtAlQPositiveRealRadius",
+  "review_scope": {
+    "boundary_cases": "The target includes positive rationals with terminating continued fractions and irrationals with infinite ones. Zero is outside the x-domain. Complex points on the limiting circle are outside the summability obligation.",
+    "correspondence": {
+      "conclusion": "The Taylor radius is at least (3−√5)/2, equivalently the series of complex term norms is summable at each point of the corresponding open disk.",
+      "correspondence": "The Mathlib digit stream and alternating Laurent evaluator produce the two kinds of truncations. Eventual Laurent coefficient equality defines the unique sequence. Summability of the monomial norms expresses the required radius direction.",
+      "definitions": "Page 10 equation (2.1) defines the q-integer. Page 11 equation (2.3) and item 2 specify alternating q and q⁻¹, finite truncations, and integral power series for nonnegative reals.",
+      "hypotheses": "The domain is every strictly positive real x. The continued-fraction digits are the regular ones. For each such x the actual stabilized integral coefficient sequence is used.",
+      "reviewer": "site-review-eW0pg7V4bdwaTH6qQ6d8x55kLcCkIC29S8BzPutQ3Ok",
+      "scope": "The fixed Han–Pedon version restates the universal claim and attributes it to LMGOV24, whose 2024 journal citation appears on p. 50. The statement is independent of the p. 9 Hankel determinant conjectures.",
+      "source_statement": "Han–Pedon, arXiv:2502.05993v2, §2.1 item 4, p. 12, give the conjectured lower bound (3−√5)/2 for the Taylor radius of the q-deformation of every positive real, citing LMGOV24."
+    },
+    "dependencies": "Mathlib provides the standard floor-and-reciprocal stream, Laurent series, and summability. The defining existence and analyticity correspondence rely on Han–Pedon §2.1 and the ordinary power-series radius characterization.",
+    "domains": "The quantified x is a positive real, the series coefficients are integers, all Laurent exponents are integers, and z ranges over complex numbers. The analytic assertion concerns the nonnegative exponents of the stabilized integral power series.",
+    "nonvacuity": "The source gives existence of stabilized integral coefficients for every eligible x. As a concrete instance, the digit list [1] gives the constant series 1 and x=1 satisfies the strict domain inequality.",
+    "preparer": "site-publication-6212dcf46e4ff42c62af6f605849abe4fe8b527c",
+    "reviewer": "site-review-eW0pg7V4bdwaTH6qQ6d8x55kLcCkIC29S8BzPutQ3Ok",
+    "source_sha256": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6",
+    "target_digest": "cc308c281a5ed0c727973edbfe7ad4c25af9e0a18076b1624d27a6a347e36198"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludivine Leclere",
+      "Sophie Morier-Genoud",
+      "Valentin Ovsienko",
+      "Alexander P. Veselov"
+    ],
+    "locator": "Conjectured lower bound on the Taylor radius of the q-deformation of every positive real, as quoted by Han–Pedon, arXiv:2502.05993v2, §2.1, item 4, p. 12.",
+    "path": "README.md",
+    "prior_credit": "Morier-Genoud and Ovsienko introduced the q-deformation. Leclere, Morier-Genoud, Ovsienko and Veselov proposed the universal bound. Han and Pedon cite [LMGOV24] for the conjecture and the q-golden radius, and credit Xin Ren's paper and corrigendum for the lower bound on the family of q-metallic numbers. They also cite Leclere's thesis, §4.4, for a class of positive quadratic irrationals.",
+    "revision": "6212dcf46e4ff42c62af6f605849abe4fe8b527c",
+    "sha256": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6"
+  },
+  "source_digest": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6",
+  "sources": {
+    "README.md": {
+      "sha256": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.ContinuedFractions.Computation.Basic\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.RingTheory.LaurentSeries\nimport Mathlib.Topology.Algebra.InfiniteSum.Real\n\nopen Filter\nopen scoped BigOperators\n\n/-- The q-integer evaluated at a formal Laurent series parameter. -/\nnoncomputable def QRealRadius.qInteger (q : LaurentSeries ℚ) (a : ℕ) : LaurentSeries ℚ :=\n  ∑ j ∈ Finset.range a, q ^ j\n\n/-- Evaluate a finite regular continued fraction by Han–Pedon equation (2.3).\n    Inverting the parameter at each step alternates q and its reciprocal. -/\nnoncomputable def QRealRadius.eval (q : LaurentSeries ℚ) : List ℕ → LaurentSeries ℚ\n  | [] => 0\n  | a :: tail =>\n      qInteger q a + (if tail.isEmpty then 0 else q ^ a / eval q⁻¹ tail)\n\n/-- For positive x, the first n digits of its regular continued fraction,\n    stopping at the final digit when the expansion is finite. -/\nnoncomputable def QRealRadius.digits (x : ℝ) (n : ℕ) : List ℕ :=\n  (List.range n).filterMap fun j =>\n    (GenContFract.IntFractPair.stream x j).map fun digit => digit.b.toNat\n\n/-- The stabilized Laurent coefficients specify an integral power series. -/\ndef QRealRadius.IsDeformation (x : ℝ) (a : ℕ → ℤ) : Prop :=\n  ∀ k : ℤ, ∀ᶠ n in atTop,\n    (eval (HahnSeries.single (1 : ℤ) (1 : ℚ)) (digits x n)).coeff k =\n      if k < 0 then 0 else (a k.toNat : ℚ)\n\n/-- The q-power series of every positive real converges absolutely on the\n    open disk of radius (3 - sqrt 5) / 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 0 < x → ∃ a : ℕ → ℤ, QRealRadius.IsDeformation x a ∧\n    ∀ z : ℂ, ‖z‖ < (3 - Real.sqrt 5) / 2 →\n      Summable (fun n : ℕ => ‖(a n : ℂ) * z ^ n‖)\n",
+    "state": "preparing",
+    "target_digest": "cc308c281a5ed0c727973edbfe7ad4c25af9e0a18076b1624d27a6a347e36198"
+  },
+  "target_id": "proposition"
+}

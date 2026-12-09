@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict hypothesis excludes x=0. Positive rationals below one, positive integers, and positive irrationals are included. The golden ratio attains the proposed radius.",
+      "clause": "positive-real-radius",
+      "conclusion": "Han–Pedon item 4 gives the lower bound (3−√5)/2. The Lean proposition requires absolute convergence throughout the open disk of this radius, which allows equality of radii.",
+      "definitions": "The coefficients c_k(x) are the unique eventual coefficients of the Laurent truncations. Summing the norms of their complex monomials expresses absolute convergence of that series.",
+      "dependencies": "Han–Pedon §2.1, equation (2.3) and item 2, give the stabilized integral series. The standard absolute convergence theorem for complex power series yields the disk characterization.",
+      "hypotheses": "The only restriction on x is strict positivity. The map is the Morier-Genoud–Ovsienko deformation, represented by IsDeformation using regular continued fractions.",
+      "nonvacuity": "At x=1 the continued fraction consists of one digit equal to 1 and the deformation is the constant 1, providing a concrete admissible x and a nonzero series.",
+      "quantifiers": "The opening universal quantifier ranges over every positive real x. The existential coefficient sequence is chosen for that x, before the universal complex disk quantifier.",
+      "scope_and_credit": "Han–Pedon restate the conjecture in arXiv:2502.05993v2, §2.1 item 4, p. 12 and credit the four authors of LMGOV24. Their p. 9 Conjecture E has two separate Hankel determinant conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x in (0,1) the initial zero digit is preserved. Positive integers terminate immediately after the first digit. The n=0 prefix is the empty list.",
+      "clause": "regular-continued-fraction",
+      "conclusion": "The list gives the canonical regular continued-fraction prefix. It contains the final digit of a rational expansion and remains that same finite list after termination.",
+      "definitions": "IntFractPair.stream starts with floor x and its fractional part, then repeatedly takes floor of the reciprocal of the fractional remainder. filterMap extracts each present integer part.",
+      "dependencies": "Mathlib's IntFractPair.of supplies floor and fractional part. Its stream returns none whenever the last fractional part is zero, and all subsequent entries are none.",
+      "hypotheses": "For x>0 the initial floor is nonnegative. Each nonzero fractional remainder lies in (0,1), so the floor of its reciprocal is positive and conversion to a natural digit is exact.",
+      "nonvacuity": "The stream for 1/2 yields the digits [0,2], illustrating that the first zero digit and last nonzero digit both survive the filter.",
+      "quantifiers": "List.range n supplies the first n consecutive indices starting at zero. The partially defined stream contributes every present digit in that order.",
+      "scope_and_credit": "Han–Pedon §2.1, p. 11, give the regular expansion immediately before (2.3), including the finite rational case and positivity of all digits after the first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single digit gives the q-integer and the empty prefix gives zero. For rational parity conventions, replacing a final a>1 by a−1,1 preserves the terminal value since [1]_{q⁻¹}=1.",
+      "clause": "alternating-q-continued-fraction",
+      "conclusion": "Recursive inversion gives the successive numerator powers q^{a₀}, q^{−a₁}, and q^{a₂}, with q-integers evaluated at the corresponding alternating parameters. A terminal digit contributes just its q-integer.",
+      "definitions": "qInteger gives [a]_q including [0]_q=0. For a nonterminal digit, eval adds q^a divided by the tail evaluated at q⁻¹, producing the alternating parameters of (2.3).",
+      "dependencies": "LaurentSeries ℚ allows negative powers of the parameter and embeds the rational functions used for finite fractions. At q=1 every nonempty tail of positive digits evaluates to the positive ordinary tail by induction, establishing that each divisor is nonzero.",
+      "hypotheses": "The initial parameter is the nonzero Laurent monomial q. After the initial digit every real continued-fraction digit is positive, so any tail, as a rational function, evaluates to a positive number at q=1.",
+      "nonvacuity": "The prefix [0,2] yields 1/(1+q⁻¹)=q/(1+q), so alternation has a visible effect even for a positive rational below one.",
+      "quantifiers": "For each natural digit a and a formal parameter q, the finite sum has indices j with 0≤j<a. The recursive evaluator works through each digit of the finite prefix.",
+      "scope_and_credit": "The q-integer is Han–Pedon §2.1, p. 10, (2.1). The continued fraction is their p. 11, (2.3), for the Morier-Genoud–Ovsienko deformation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 uses the constant coefficient. Negative exponents are explicitly zero in the limit. For a rational input, every sufficiently long truncation gives the final finite fraction.",
+      "clause": "stabilized-integral-series",
+      "conclusion": "The conjunct selects the actual integral deformation before imposing analytic convergence. If two sequences satisfy it, both coincide at any sufficiently late truncation for each nonnegative exponent, so the sequences agree.",
+      "definitions": "IsDeformation reads the kth Laurent coefficient of each truncation at the formal monomial q. Its eventual value is zero for k<0 and the rational cast of a(k) for k≥0.",
+      "dependencies": "The text immediately after Han–Pedon (2.3) gives formal Laurent convergence and p. 11 item 2, citing MGO22, gives integral power series for nonnegative reals. Mathlib provides atTop and Laurent coefficient extraction.",
+      "hypotheses": "The ambient positive-real hypothesis permits the integral power-series conclusion of Han–Pedon item 2. Rational digit streams terminate and irrational ones supply arbitrarily many finite truncations.",
+      "nonvacuity": "The paper supplies existence of these coefficients independently of the radius claim. At x=1 the stable coefficients have a(0)=1 and a(k)=0 for k>0.",
+      "quantifiers": "For each integer exponent k there is an eventual index for truncation length n. The threshold can depend on k and x, as in coefficientwise formal convergence.",
+      "scope_and_credit": "Eventual equality models the construction attributed to Morier-Genoud and Ovsienko. The analytic inequality is separately attributed in the fixed paper to Leclere, Morier-Genoud, Ovsienko and Veselov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disk contains zero. Points with modulus exactly r are unrestricted, including the singularity at the sharp golden-ratio radius. Polynomial deformations have infinite radius.",
+      "clause": "complex-open-disk",
+      "conclusion": "If the radius is at least r, every point of modulus less than r has an absolutely convergent series. Conversely, such convergence on the entire open disk implies a radius of at least r.",
+      "definitions": "The complex norm gives the modulus of z and the absolute value of each complex monomial. Summable over naturals is precisely convergence of the real series of these norms.",
+      "dependencies": "Each integer coefficient is cast to ℂ before multiplication by z^n. The standard power-series radius theorem, equivalently Cauchy–Hadamard, identifies the common open disk of absolute convergence.",
+      "hypotheses": "The only condition on the complex parameter is ‖z‖<(3−√5)/2. The number on the right is strictly positive since √5<3.",
+      "nonvacuity": "The open disk has positive radius and contains nonzero points, for instance the real point r/2. The assertion requires control arbitrarily close to r from below.",
+      "quantifiers": "For the same x and its chosen coefficient sequence, the assertion holds for every complex z whose norm is strictly below the stated real radius.",
+      "scope_and_credit": "Han–Pedon §2.1 item 4 gives the golden-ratio equality and credits Ren and his corrigendum for the metallic subfamily. Their cited partial results leave the full positive-real quantifier in the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1653eb460143a5cadd77b64599af03ffd7056a44438ca858b90d0a0eb0591521",
+  "repository": "lean4human/L4H-20261209-072152-15E7-LeclereEtAlQPositiveRealRadius",
+  "reviewer_operation": "site-review-eW0pg7V4bdwaTH6qQ6d8x55kLcCkIC29S8BzPutQ3Ok",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the exact frozen README and Lean file against Han–Pedon arXiv:2502.05993v2 §2.1, pp. 10–12, equations (2.1) and (2.3) and items 2 and 4, and the LMGOV24 citation on p. 50. The clauses cover the positive-real quantifier, regular continued-fraction digits, alternating q-integer evaluator, coefficientwise stabilized integral power series, and the equivalent absolute convergence conclusion on the open complex disk. Conjecture E(1) and E(2) on p. 9 have their own existing catalog entries.",
+  "source_digest": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6",
+  "target_id": "proposition"
+}
