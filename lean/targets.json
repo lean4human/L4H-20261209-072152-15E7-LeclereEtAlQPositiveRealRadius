@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-072152-15E7-LeclereEtAlQPositiveRealRadius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x>0$ be real and let $[x]_q=\\sum_{k\\ge0}c_k(x)q^k$ be its Morier-Genoud–Ovsienko $q$-deformation. Let $R(x)$ be the complex radius of convergence of this series about $q=0$. Prove that $R(x)\\ge (3-\\sqrt{5})/2$ for every $x>0$.",
+          "title": "Leclere–Morier-Genoud–Ovsienko–Veselov conjecture on the convergence radius of q-deformed positive real numbers",
+          "value": "The conjecture would give one disk of convergence for the $q$-deformations of all positive real numbers. The golden ratio $\\varphi=(1+\\sqrt{5})/2$ has radius $(3-\\sqrt{5})/2$, so the proposed universal lower bound would be sharp."
+        },
+        "zh": {
+          "statement": "设 $x>0$ 为实数，$[x]_q=\\sum_{k\\ge0}c_k(x)q^k$ 为其 Morier-Genoud–Ovsienko $q$ 变形。记该级数在 $q=0$ 处的复收敛半径为 $R(x)$。证明每个 $x>0$ 都满足 $R(x)\\ge (3-\\sqrt{5})/2$。",
+          "title": "Leclere–Morier-Genoud–Ovsienko–Veselov 正实数 q 变形的收敛半径猜想",
+          "value": "猜想为所有正实数的 $q$ 变形给出一个共同的收敛圆盘。黄金比 $\\varphi=(1+\\sqrt{5})/2$ 的收敛半径恰为 $(3-\\sqrt{5})/2$，因此该统一下界若成立即为最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ludivine Leclere",
+          "Sophie Morier-Genoud",
+          "Valentin Ovsienko",
+          "Alexander P. Veselov"
+        ],
+        "locator": "Conjectured lower bound on the Taylor radius of the q-deformation of every positive real, as quoted by Han–Pedon, arXiv:2502.05993v2, §2.1, item 4, p. 12.",
+        "path": "README.md",
+        "prior_credit": "Morier-Genoud and Ovsienko introduced the q-deformation. Leclere, Morier-Genoud, Ovsienko and Veselov proposed the universal bound. Han and Pedon cite [LMGOV24] for the conjecture and the q-golden radius, and credit Xin Ren's paper and corrigendum for the lower bound on the family of q-metallic numbers. They also cite Leclere's thesis, §4.4, for a class of positive quadratic irrationals.",
+        "revision": "6212dcf46e4ff42c62af6f605849abe4fe8b527c",
+        "sha256": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6"
+      },
+      "state": "preparing",
+      "target_digest": "cc308c281a5ed0c727973edbfe7ad4c25af9e0a18076b1624d27a6a347e36198"
+    }
+  }
 }
