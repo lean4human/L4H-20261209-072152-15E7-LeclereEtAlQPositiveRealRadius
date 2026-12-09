@@ -24,6 +24,30 @@
           "value": "猜想为所有正实数的 $q$ 变形给出一个共同的收敛圆盘。黄金比 $\\varphi=(1+\\sqrt{5})/2$ 的收敛半径恰为 $(3-\\sqrt{5})/2$，因此该统一下界若成立即为最优。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes positive rationals with terminating continued fractions and irrationals with infinite ones. Zero is outside the x-domain. Complex points on the limiting circle are outside the summability obligation.",
+        "correspondence": {
+          "conclusion": "The Taylor radius is at least (3−√5)/2, equivalently the series of complex term norms is summable at each point of the corresponding open disk.",
+          "correspondence": "The Mathlib digit stream and alternating Laurent evaluator produce the two kinds of truncations. Eventual Laurent coefficient equality defines the unique sequence. Summability of the monomial norms expresses the required radius direction.",
+          "definitions": "Page 10 equation (2.1) defines the q-integer. Page 11 equation (2.3) and item 2 specify alternating q and q⁻¹, finite truncations, and integral power series for nonnegative reals.",
+          "hypotheses": "The domain is every strictly positive real x. The continued-fraction digits are the regular ones. For each such x the actual stabilized integral coefficient sequence is used.",
+          "reviewer": "site-review-eW0pg7V4bdwaTH6qQ6d8x55kLcCkIC29S8BzPutQ3Ok",
+          "scope": "The fixed Han–Pedon version restates the universal claim and attributes it to LMGOV24, whose 2024 journal citation appears on p. 50. The statement is independent of the p. 9 Hankel determinant conjectures.",
+          "source_statement": "Han–Pedon, arXiv:2502.05993v2, §2.1 item 4, p. 12, give the conjectured lower bound (3−√5)/2 for the Taylor radius of the q-deformation of every positive real, citing LMGOV24."
+        },
+        "dependencies": "Mathlib provides the standard floor-and-reciprocal stream, Laurent series, and summability. The defining existence and analyticity correspondence rely on Han–Pedon §2.1 and the ordinary power-series radius characterization.",
+        "domains": "The quantified x is a positive real, the series coefficients are integers, all Laurent exponents are integers, and z ranges over complex numbers. The analytic assertion concerns the nonnegative exponents of the stabilized integral power series.",
+        "evidence": {
+          "audit_sha256": "ac4c7dfee8fdc923855f170b10e60632a4c789fb470bc8005efc643097bc308b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1653eb460143a5cadd77b64599af03ffd7056a44438ca858b90d0a0eb0591521"
+        },
+        "nonvacuity": "The source gives existence of stabilized integral coefficients for every eligible x. As a concrete instance, the digit list [1] gives the constant series 1 and x=1 satisfies the strict domain inequality.",
+        "preparer": "site-publication-6212dcf46e4ff42c62af6f605849abe4fe8b527c",
+        "reviewer": "site-review-eW0pg7V4bdwaTH6qQ6d8x55kLcCkIC29S8BzPutQ3Ok",
+        "source_sha256": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6",
+        "target_digest": "cc308c281a5ed0c727973edbfe7ad4c25af9e0a18076b1624d27a6a347e36198"
+      },
       "source": {
         "authors": [
           "Ludivine Leclere",
@@ -37,7 +61,7 @@
         "revision": "6212dcf46e4ff42c62af6f605849abe4fe8b527c",
         "sha256": "84262d0ccbe3a99d0141ca0a9a12a0cabdb880697fdc4239abc1e86ce20272d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cc308c281a5ed0c727973edbfe7ad4c25af9e0a18076b1624d27a6a347e36198"
     }
   }
